@@ -136,6 +136,7 @@ async function startServer() {
   } else {
     const distPath = path.resolve(__dirname, 'dist');
     const staticRoot = path.basename(__dirname) === 'dist' ? __dirname : distPath;
+    app.use('/gold-trading-academy', express.static(staticRoot));
     app.use(express.static(staticRoot));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(staticRoot, 'index.html'));
