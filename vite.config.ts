@@ -13,7 +13,6 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/gold-trading-academy/',
           name: 'Gold Trading Academy',
@@ -49,6 +48,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
+          globIgnores: ['**/node_modules/**/*', 'assets/aistudio/**'],
           navigateFallback: '/gold-trading-academy/index.html',
           navigateFallbackDenylist: [/^\/api\//],
           runtimeCaching: [
