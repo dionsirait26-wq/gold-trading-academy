@@ -33,6 +33,16 @@ jobs:
       - name: Build static site with Vite
         run: npx vite build
 
+      - name: Verify production dist output
+        run: |
+          test -f dist/index.html
+          test -f dist/manifest.webmanifest
+          test -f dist/sw.js
+          ! grep -q '/src/main.tsx' dist/index.html
+          grep -q '/gold-trading-academy/assets/' dist/index.html
+          grep -q '"/gold-trading-academy/"' dist/manifest.webmanifest
+          ls -la dist dist/assets
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
