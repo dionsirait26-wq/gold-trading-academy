@@ -1,0 +1,6 @@
+{
+  "name": "Gold Trading Academy",
+  "description": "Platform edukasi trading XAUUSD interaktif berbahasa Indonesia dari nol hingga mahir dengan lab grafik simulasi, paper trading, jurnal, kuis adaptif, dan mentor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
