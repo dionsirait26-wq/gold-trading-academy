@@ -65,12 +65,17 @@ export function MentorView({
 
   useEffect(() => {
     let cancelled = false;
-    if (!isOnline) {
+    const isGitHubPages =
+      typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io');
+    if (!isOnline || isGitHubPages) {
       setGeminiAvailable(false);
       return;
     }
     fetch('/api/mentor/status')
-      .then((res) => (res.ok ? res.json() : { geminiConfigured: false }))
+      .then((res) => {
+        const isJson = res.headers.get('content-type')?.includes('application/json');
+        return res.ok && isJson ? res.json() : { geminiConfigured: false };
+      })
       .then((data: { geminiConfigured?: boolean }) => {
         if (!cancelled) setGeminiAvailable(Boolean(data.geminiConfigured));
       })
@@ -117,7 +122,7 @@ export function MentorView({
             history: state.mentorMessages.slice(-6).map((m) => ({ role: m.role, text: m.text })),
           }),
         });
-        if (res.ok) {
+        if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
           const data = (await res.json()) as { engine?: string; reply?: string };
           if (data.engine === 'gemini' && data.reply) {
             replyText = data.reply;

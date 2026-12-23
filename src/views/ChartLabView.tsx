@@ -12,7 +12,7 @@ interface ChartLabViewProps {
   onCompleteChartExercise: (scenarioId: string) => void;
 }
 
-const CHART_BANNER_IMG = '/src/assets/images/banner_chart_lab_1798010287523.jpg';
+const CHART_BANNER_IMG = `${import.meta.env.BASE_URL}src/assets/images/banner_chart_lab_1798010287523.jpg`;
 const TIMEFRAMES: Timeframe[] = ['M15', 'H1', 'H4', 'D1'];
 
 export function ChartLabView({

@@ -16,7 +16,7 @@ interface DashboardViewProps {
   onStartQuiz: (kind: 'diagnostic' | 'adaptive' | 'level' | 'final', levelId?: number) => void;
 }
 
-const HERO_IMG = '/src/assets/images/hero_gold_terminal_1798010288459.jpg';
+const HERO_IMG = `${import.meta.env.BASE_URL}src/assets/images/hero_gold_terminal_1798010288459.jpg`;
 
 export function DashboardView({ state, onNavigate, onOpenLesson, onStartQuiz }: DashboardViewProps) {
   const overallProgress = calculateOverallProgress(state, ALL_LESSONS.length);

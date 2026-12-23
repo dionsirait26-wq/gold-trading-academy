@@ -76,7 +76,7 @@ export function AppShell({
             className="flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#D4AF37] rounded-lg"
           >
             <img
-              src="/icon.svg"
+              src={`${import.meta.env.BASE_URL}icon.svg`}
               alt="Logo Gold Trading Academy"
               className="w-8 h-8 rounded-lg shrink-0"
               referrerPolicy="no-referrer"
@@ -155,7 +155,7 @@ export function AppShell({
               className="lg:hidden shrink-0"
               aria-label="Kembali ke Dashboard"
             >
-              <img src="/icon.svg" alt="Logo" className="w-7 h-7 rounded-md" referrerPolicy="no-referrer" />
+              <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="Logo" className="w-7 h-7 rounded-md" referrerPolicy="no-referrer" />
             </button>
             <span className="font-display text-sm lg:text-base font-semibold text-[#F3F4F6] truncate">
               {activeItem.label}

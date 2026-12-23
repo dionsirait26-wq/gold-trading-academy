@@ -7,6 +7,7 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    base: '/gold-trading-academy/',
     plugins: [
       react(),
       tailwindcss(),
@@ -14,7 +15,7 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
-          id: '/',
+          id: '/gold-trading-academy/',
           name: 'Gold Trading Academy',
           short_name: 'GoldAcademy',
           description: 'Platform edukasi trading XAUUSD interaktif berbahasa Indonesia dari nol hingga mahir.',
@@ -23,23 +24,23 @@ export default defineConfig(() => {
           display: 'standalone',
           orientation: 'portrait-primary',
           lang: 'id',
-          start_url: '/',
-          scope: '/',
+          start_url: '/gold-trading-academy/',
+          scope: '/gold-trading-academy/',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/gold-trading-academy/pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/gold-trading-academy/pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: '/gold-trading-academy/pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -48,7 +49,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
-          navigateFallback: '/index.html',
+          navigateFallback: '/gold-trading-academy/index.html',
           navigateFallbackDenylist: [/^\/api\//],
           runtimeCaching: [
             {
@@ -84,7 +85,7 @@ export default defineConfig(() => {
         devOptions: {
           enabled: true,
           type: 'module',
-          navigateFallback: '/index.html',
+          navigateFallback: '/gold-trading-academy/index.html',
         },
       }),
       // Copies src/assets into dist/ so root-relative URLs like
